@@ -173,7 +173,7 @@ const createNode = (node: Node, frame: FrameNode): SceneNode => {
 };
 
 const createScene = (scene: Scene, frame: FrameNode): SceneNode => {
-  const nodes = scene.map((x) => createNode(x, frame);
+  const nodes = scene.map((x) => createNode(x, frame));
   let outputGroup: GroupNode;
   if (nodes.length == 1) {
     outputGroup = nodes[0] as GroupNode;
