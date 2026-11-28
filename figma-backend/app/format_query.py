@@ -1,3 +1,4 @@
+import os
 import yaml
 import pickle
 from copy import deepcopy
@@ -78,7 +79,7 @@ class QueryCreator(object):
     training_scene: Scene
     primary_prefix: str
     edit_prefix: str
-    DATA_PATH = '/Users/jonhack/CS/AI/text-to-figma/figma-backend/app/data.pkl'
+    DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.pkl')
 
     def __init__(self):
         pass
@@ -87,12 +88,12 @@ class QueryCreator(object):
         self.training_scene = deepcopy(scene)
         self.primary_prefix = get_primary_prompt(scene)
         self.edit_prefix = get_edit_prompt(scene)
-        f = open(self.DATA_PATH, 'wb')
-        pickle.dump({
-            'scene': scene,
-            'primary_prefix': self.primary_prefix,
-            'edit_prefix': self.edit_prefix,
-        }, f)
+        with open(self.DATA_PATH, 'wb') as f:
+            pickle.dump({
+                'scene': scene,
+                'primary_prefix': self.primary_prefix,
+                'edit_prefix': self.edit_prefix,
+            }, f)
 
     def format_query_primary(self, prompt: UserTextInput) -> PrimaryPrompt:
         return f"""{self.primary_prefix}\n{prompt}\n```"""
